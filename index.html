@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Master Game</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #141e30, #4b2c83, #0077b6);
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 30px 22px;
+    text-align: center;
+    background: rgba(255,255,255,0.97);
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #35206d;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    padding: 15px 5px;
+    border-radius: 14px;
+    color: white;
+}
+
+.level {
+    background: linear-gradient(135deg, #4776e6, #1e40af);
+}
+
+.count {
+    background: linear-gradient(135deg, #8e44ad, #5b21b6);
+}
+
+.score {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+}
+
+.stat small {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.stat strong {
+    font-size: 20px;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #4776e6, #7c3aed);
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+#numbers {
+    font-size: 32px;
+    font-weight: bold;
+    color: #4f46e5;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+    letter-spacing: 3px;
+}
+
+#timer {
+    color: #ea580c;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#inputs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+#inputs input {
+    width: 48px;
+    padding: 12px 4px;
+    border: 2px solid #8b5cf6;
+    border-radius: 9px;
+    font-size: 18px;
+    text-align: center;
+}
+
+#result {
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #22c55e;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #ef4444;
+}
+
+.info-message {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #3b82f6;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🧠 Memory Master</h1>
+    <p class="subtitle">Challenge Your Brain. Improve Your Memory!</p>
+
+    <div class="dashboard">
+
+        <div class="stat level">
+            <small>LEVEL</small>
+            <strong id="level">1</strong>
+        </div>
+
+        <div class="stat count">
+            <small>NUMBERS</small>
+            <strong id="count">5</strong>
+        </div>
+
+        <div class="stat score">
+            <small>SCORE</small>
+            <strong id="score">0</strong>
+        </div>
+
+    </div>
+
+    <button id="startBtn">▶ Start Game</button>
+
+    <div id="gameArea" hidden>
+
+        <h2 id="message">Remember the numbers!</h2>
+
+        <div id="numbers"></div>
+
+        <p id="timer"></p>
+
+        <div id="answerArea" hidden>
+
+            <p>Enter the numbers in the same order:</p>
+
+            <div id="inputs"></div>
+
+            <button id="submitBtn">Submit Answer</button>
+
+        </div>
+
+    </div>
+
+    <div id="result" hidden></div>
+
+</div>
+
+<script>
+let level = 1;
+let numberCount = 5;
+let score = 0;
+let originalNumbers = [];
+let countdown;
+
+const startBtn = document.getElementById("startBtn");
+const gameArea = document.getElementById("gameArea");
+const numbers = document.getElementById("numbers");
+const message = document.getElementById("message");
+const timer = document.getElementById("timer");
+const answerArea = document.getElementById("answerArea");
+const inputs = document.getElementById("inputs");
+const result = document.getElementById("result");
+
+function updateDashboard() {
+    document.getElementById("level").textContent = level;
+    document.getElementById("count").textContent = numberCount;
+    document.getElementById("score").textContent = score;
+}
+
+function startGame() {
+    clearInterval(countdown);
+
+    originalNumbers = [];
+
+    for (let i = 0; i < numberCount; i++) {
+        originalNumbers.push(Math.floor(Math.random() * 10));
+    }
+
+    result.hidden = true;
+    result.className = "";
+    gameArea.hidden = false;
+    answerArea.hidden = true;
+    inputs.innerHTML = "";
+
+    message.textContent = "Memorize These Numbers!";
+    numbers.textContent = originalNumbers.join("   ");
+
+    startBtn.hidden = true;
+
+    let seconds = 5;
+    timer.textContent = "⏳ Time Left: " + seconds + " seconds";
+
+    countdown = setInterval(function() {
+        seconds--;
+
+        if (seconds > 0) {
+            timer.textContent =
+                "⏳ Time Left: " + seconds + " seconds";
+        } else {
+            clearInterval(countdown);
+            showInputs();
+        }
+    }, 1000);
+}
+
+function showInputs() {
+    numbers.textContent = "";
+    timer.textContent = "";
+    message.textContent = "Enter Your Answer";
+
+    answerArea.hidden = false;
+
+    for (let i = 0; i < numberCount; i++) {
+        const input = document.createElement("input");
+
+        input.type = "number";
+        input.inputMode = "numeric";
+        input.placeholder = i + 1;
+        input.id = "guess" + i;
+
+        inputs.appendChild(input);
+    }
+
+    document.getElementById("guess0").focus();
+}
+
+function checkAnswer() {
+    let correct = true;
+
+    for (let i = 0; i < numberCount; i++) {
+        const guess = document.getElementById("guess" + i).value;
+
+        if (guess.trim() === "") {
+            result.hidden = false;
+            result.className = "info-message";
+            result.textContent = "Please enter all the numbers!";
+            return;
+        }
+
+        if (Number(guess) !== originalNumbers[i]) {
+            correct = false;
+        }
+    }
+
+    answerArea.hidden = true;
+    result.hidden = false;
+
+    if (correct) {
+        score += 10;
+        level++;
+        numberCount++;
+
+        result.className = "success";
+        result.innerHTML =
+            "🏆 EXCELLENT! CORRECT ANSWER!<br>" +
+            "You earned +10 points.<br>" +
+            "Your memory is improving!";
+
+    } else {
+        score = Math.max(0, score - 5);
+        level = Math.max(1, level - 1);
+        numberCount = Math.max(1, numberCount - 1);
+
+        result.className = "error";
+        result.innerHTML =
+            "❌ INCORRECT ANSWER!<br>" +
+            "5 points deducted.<br>" +
+            "Don't give up! Try again.";
+    }
+
+    updateDashboard();
+
+    startBtn.hidden = false;
+    startBtn.textContent = "▶ Play Next Round";
+}
+
+startBtn.addEventListener("click", startGame);
+
+document.getElementById("submitBtn")
+    .addEventListener("click", checkAnswer);
+
+updateDashboard();
+</script>
+
+</body>
+</html>
