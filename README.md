@@ -1,71 +1,48 @@
 
-# 🧠 Memory Master Game
+# 🧠 Memory Testing Game
 
-### Challenge Your Brain. Improve Your Memory!
+## Muthayammal Engineering College
+### Engineering Ideation 1
 
-## 📌 About the Project
+## About the Project
+Memory Testing Game is a colourful and interactive web-based game developed using HTML, CSS and JavaScript.
 
-Memory Master is a colourful and interactive web-based game developed using HTML, CSS, and JavaScript.
+This game tests the player's memory by displaying random numbers for 5 seconds.
 
-The main objective of this project is to test the user's memory power through a number memorization challenge.
-
-## 🚀 Technologies Used
-
-- HTML5
-- CSS3
+## Technologies Used
+- HTML
+- CSS
 - JavaScript
 
-## 🎮 How to Play
+## Features
+- Player name entry
+- Level-based game
+- 5-second memory challenge
+- Score system
+- Correct and wrong answer messages
+- Colourful user interface
 
-1. Open the Memory Master Game website.
-2. Click the Start Game button.
-3. Memorize the displayed numbers within 5 seconds.
+## How to Play
+1. Enter your name.
+2. Click Start Game.
+3. Remember the displayed numbers.
 4. Enter the numbers in the same order.
 5. Click Submit Answer.
-6. Check your score and level.
+6. Get 10 points for every correct answer.
 
-## 📋 Game Rules
-
+## Game Rules
 - Starting Level: 1
 - Starting Numbers: 5
-- Correct Answer: +10 Points
-- Wrong Answer: -5 Points
-- Correct Answer: Level increases by 1.
-- Wrong Answer: Level decreases by 1.
-- Minimum Score: 0
+- Correct Answer: +10 points and level increases.
+- Wrong Answer: Level decreases.
 - Minimum Level: 1
 
-## ✨ Features
+## Project Structure
+- index.html
+- README.md
 
-- Colourful and professional user interface
-- Level-based gameplay
-- Random number generation
-- 5-second memory challenge
-- Automatic score calculation
-- Correct and wrong answer messages
-- Responsive design for mobile and desktop
+## Developed For
+Engineering Ideation 1
 
-## 📂 Project Structure
-
-```text
-Memory-Master-Game/
-│
-├── index.html
-└── README.md
-```
-
-## 🌐 Live Demo
-
-Add your GitHub Pages website link here.
-
-## 🎯 Project Objective
-
-To develop an interactive memory game that challenges users to remember numbers and improve their memory skills.
-
-## 👨‍💻 Developed Using
-
-HTML, CSS and JavaScript.
-
-## 📖 Conclusion
-
-Memory Master Game provides a simple and enjoyable way to test memory skills. It demonstrates the use of HTML, CSS, and JavaScript in developing an interactive web application.
+## Technologies
+HTML, CSS and JavaScript
