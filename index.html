@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Memory Testing Game | Engineering Ideation 1</title>
+<title>Memory Testing Game</title>
 
 <style>
 * {
@@ -14,109 +14,99 @@
 body {
     margin: 0;
     min-height: 100vh;
-    padding: 20px;
+    padding: 15px;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #101b45, #5633a8, #087eaa);
-    color: #222;
+    background: linear-gradient(135deg,#10143d,#342078,#087da7);
 }
 
 header {
     text-align: center;
     color: white;
-    padding: 20px 10px;
+    padding: 15px 5px;
 }
 
 header h1 {
+    font-size: 25px;
     margin: 5px;
-    font-size: 27px;
 }
 
 header h2 {
+    color: #ffe16b;
+    font-size: 19px;
     margin: 8px;
-    font-size: 20px;
-    color: #ffe082;
-}
-
-header p {
-    margin: 5px;
-    letter-spacing: 2px;
-    font-size: 13px;
 }
 
 .container {
-    background: white;
     width: 100%;
     max-width: 520px;
     margin: 15px auto;
-    padding: 28px 22px;
+    padding: 22px;
+    background: white;
     border-radius: 20px;
     text-align: center;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    box-shadow: 0 12px 35px rgba(0,0,0,.3);
 }
 
-h2 {
-    color: #263b80;
+.intro-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    margin-bottom: 18px;
 }
 
 input {
     width: 100%;
     padding: 14px;
-    border: 2px solid #d5d9ee;
-    border-radius: 10px;
+    border: 2px solid #c8c8e8;
+    border-radius: 9px;
     font-size: 16px;
     margin: 12px 0;
 }
 
-input:focus {
-    outline: none;
-    border-color: #6246c7;
-}
-
 button {
+    padding: 13px 25px;
     border: none;
-    padding: 13px 24px;
     border-radius: 10px;
+    background: linear-gradient(90deg,#633bd0,#098ac4);
     color: white;
     font-size: 16px;
     font-weight: bold;
-    background: linear-gradient(90deg, #6246c7, #1687bd);
     cursor: pointer;
     margin: 10px 4px;
 }
 
 button:hover {
-    opacity: 0.9;
+    opacity: .85;
 }
 
 .info {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 8px;
     margin: 20px 0;
 }
 
 .info div {
-    padding: 13px 5px;
-    background: #eef0ff;
-    border-radius: 10px;
-    color: #39318a;
+    padding: 12px 4px;
+    background: #ecebff;
+    border-radius: 9px;
+    color: #46339a;
     font-weight: bold;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 #numbers {
     font-size: 30px;
+    color: #5034b7;
     font-weight: bold;
-    color: #5138b8;
-    letter-spacing: 4px;
     margin: 25px 0;
     overflow-wrap: anywhere;
 }
 
 #timer {
-    font-weight: bold;
     color: #e07817;
-    font-size: 18px;
+    font-weight: bold;
 }
 
 #inputs {
@@ -131,31 +121,22 @@ button:hover {
     width: 48px;
     text-align: center;
     padding: 12px 4px;
-    border: 2px solid #6048c8;
 }
 
 #result {
     padding: 14px;
     border-radius: 10px;
-    font-weight: bold;
     line-height: 1.5;
 }
 
 .success {
-    background: #e2f8e9;
     color: #147536;
-    border: 1px solid #9cddb0;
+    background: #e2f8e9;
 }
 
 .error {
-    background: #ffebeb;
     color: #bd2424;
-    border: 1px solid #f2aaaa;
-}
-
-.neutral {
-    background: #edf3ff;
-    color: #254b91;
+    background: #ffebeb;
 }
 
 footer {
@@ -182,20 +163,31 @@ footer {
 
 <div class="container">
 
+    <!-- INTRO PAGE -->
     <section id="welcome">
-        <h2>🧠 Test Your Memory Power</h2>
-        <p>Enter your name to begin the challenge.</p>
+
+        <img
+            src="./memory-bg.png"
+            alt="Memory Testing Game Poster"
+            class="intro-image"
+            onerror="this.alt='Image not found. Please upload memory-bg.png to the repository root.'"
+        >
+
+        <h2>🧠 Memory Testing Game</h2>
+        <p>Remember • Think • Play</p>
 
         <input
             type="text"
             id="playerName"
-            placeholder="Enter your name"
+            placeholder="Enter Your Name"
             maxlength="30"
         >
 
-        <button id="startBtn">Start Game</button>
+        <button id="startBtn">🚀 Start Game</button>
+
     </section>
 
+    <!-- GAME PAGE -->
     <section id="gameArea" hidden>
 
         <h2 id="welcomePlayer"></h2>
@@ -218,7 +210,6 @@ footer {
         </div>
 
         <h3 id="result" hidden></h3>
-
         <button id="nextBtn" hidden>Continue</button>
 
     </section>
@@ -226,7 +217,8 @@ footer {
 </div>
 
 <footer>
-    Engineering Ideation 1 | Memory Challenge
+    Muthayammal Engineering College |
+    Engineering Ideation 1
 </footer>
 
 <script>
@@ -297,16 +289,13 @@ function startRound() {
     numbers.textContent = originalNumbers.join("   ");
 
     let seconds = 5;
-    timer.textContent = "Time remaining: " + seconds + " seconds";
-
-    let gameSeconds = 5;
+    timer.textContent = "Time remaining: " + seconds;
 
     countdown = setInterval(function() {
-        gameSeconds--;
+        seconds--;
 
-        if (gameSeconds > 0) {
-            timer.textContent =
-                "Time remaining: " + gameSeconds + " seconds";
+        if (seconds > 0) {
+            timer.textContent = "Time remaining: " + seconds;
         } else {
             clearInterval(countdown);
             showAnswerInputs();
@@ -317,11 +306,11 @@ function startRound() {
 function showAnswerInputs() {
     numbers.textContent = "";
     timer.textContent = "";
-    message.textContent = "Now enter the numbers!";
+    message.textContent = "Enter the numbers!";
     answerArea.hidden = false;
 
     for (let i = 0; i < numberCount; i++) {
-        const input = document.createElement("input");
+        let input = document.createElement("input");
 
         input.type = "number";
         input.inputMode = "numeric";
@@ -338,12 +327,12 @@ function checkAnswer() {
     let correct = true;
 
     for (let i = 0; i < numberCount; i++) {
-        const guess = document.getElementById("guess" + i).value;
+        let guess = document.getElementById("guess" + i).value;
 
         if (guess.trim() === "") {
             result.hidden = false;
             result.className = "error";
-            result.textContent = "Please enter all the numbers.";
+            result.textContent = "Please enter all numbers!";
             return;
         }
 
@@ -363,18 +352,17 @@ function checkAnswer() {
         result.className = "success";
         result.textContent =
             "✓ Excellent, " + player +
-            "! Correct Answer. +10 Points. Keep it up!";
+            "! Correct Answer! +10 Points!";
 
         nextBtn.textContent = "Next Level";
-
     } else {
         level = Math.max(1, level - 1);
         numberCount = Math.max(1, numberCount - 1);
 
         result.className = "error";
         result.textContent =
-            "✗ Not quite, " + player +
-            ". Incorrect Answer. Don't give up! Try again.";
+            "✗ Incorrect Answer! Don't give up, " +
+            player + "! Try Again!";
 
         nextBtn.textContent = "Try Again";
     }
@@ -394,7 +382,6 @@ playerName.addEventListener("keydown", function(event) {
         beginGame();
     }
 });
-
 </script>
 
 </body>
